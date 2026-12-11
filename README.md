@@ -70,3 +70,7 @@ Endpoint API produk:
 ## 6. Bantuan AI
 
 Kode awal aplikasi ini dibuat dengan bantuan ChatGPT dan disesuaikan untuk memenuhi ketentuan tugas. Mahasiswa perlu memahami dan mampu menjelaskan konfigurasi serta alur deployment.
+
+## Preview Deployment
+
+Website AUREL HIJAB memiliki Preview Deployment untuk pengujian sebelum perubahan diterapkan ke Production.
