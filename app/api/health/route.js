@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSql, ensureProductsTable } from '../../lib/db';
+import { getSql } from '../../../lib/db';
 
 export const dynamic = 'force-dynamic';
 
