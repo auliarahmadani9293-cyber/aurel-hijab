@@ -12,7 +12,10 @@ export async function POST(request) {
 
     if (!verifyAdminPassword(body.password)) {
       return NextResponse.json(
-        { error: 'Password admin salah.' },
+        {
+          success: false,
+          message: 'Password admin salah.'
+        },
         { status: 401 }
       );
     }
@@ -20,7 +23,8 @@ export async function POST(request) {
     const session = createAdminSession();
 
     const response = NextResponse.json({
-      message: 'Login admin berhasil.'
+      success: true,
+      message: 'Login admin berhasil!'
     });
 
     response.cookies.set({
@@ -38,11 +42,15 @@ export async function POST(request) {
     console.error('Login admin gagal:', error);
 
     return NextResponse.json(
-      { error: 'Terjadi kesalahan saat login.' },
+      {
+        success: false,
+        message: 'Terjadi kesalahan saat login.'
+      },
       { status: 500 }
     );
   }
 }
+
 export async function GET(request) {
   const loggedIn = isAdmin(request);
 
