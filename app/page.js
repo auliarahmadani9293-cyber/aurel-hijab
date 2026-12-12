@@ -81,40 +81,52 @@ export default function Home() {
     checkAdmin();
   }, []);
 
-  // LOGIN ADMIN
-  async function handleAdminLogin(event) {
+// LOGIN ADMIN
+async function handleAdminLogin(event) {
   event.preventDefault();
 
-  alert('Fungsi login berhasil dijalankan!');
+  setError('');
+  setMessage('');
 
-    setError('');
-    setMessage('');
-
-    try {
-      const response = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          password: adminPassword
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Login gagal.');
-      }
-
-      setIsAdmin(true);
-      setAdminPassword('');
-      setLoginOpen(false);
-      setMessage('Login admin berhasil!');
-    } catch (err) {
-      setError(err.message);
-    }
+  if (!adminPassword.trim()) {
+    setError('Password admin wajib diisi!');
+    return;
   }
+
+  try {
+    const response = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        password: adminPassword
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || data.success !== true) {
+      throw new Error(
+        data.message ||
+        data.error ||
+        'Password admin salah! Silakan coba lagi.'
+      );
+    }
+
+    setIsAdmin(true);
+    setAdminPassword('');
+    setLoginOpen(false);
+    setMessage('Login admin berhasil!');
+    setError('');
+
+  } catch (err) {
+    setIsAdmin(false);
+    setError(
+      err.message || 'Password admin salah! Silakan coba lagi.'
+    );
+  }
+}
 
   // LOGOUT ADMIN
   async function handleAdminLogout() {
