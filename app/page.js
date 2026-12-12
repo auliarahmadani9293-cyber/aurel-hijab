@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -81,52 +80,52 @@ export default function Home() {
     checkAdmin();
   }, []);
 
-// LOGIN ADMIN
-async function handleAdminLogin(event) {
-  event.preventDefault();
+  // LOGIN ADMIN
+  async function handleAdminLogin(event) {
+    event.preventDefault();
 
-  setError('');
-  setMessage('');
+    setError('');
+    setMessage('');
 
-  if (!adminPassword.trim()) {
-    setError('Password admin wajib diisi!');
-    return;
-  }
-
-  try {
-    const response = await fetch('/api/admin/login', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        password: adminPassword
-      })
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (!response.ok || data.success !== true) {
-      throw new Error(
-        data.message ||
-        data.error ||
-        'Password admin salah! Silakan coba lagi.'
-      );
+    if (!adminPassword.trim()) {
+      setError('Password admin wajib diisi!');
+      return;
     }
 
-    setIsAdmin(true);
-    setAdminPassword('');
-    setLoginOpen(false);
-    setMessage('Login admin berhasil!');
-    setError('');
+    try {
+      const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          password: adminPassword
+        })
+      });
 
-  } catch (err) {
-    setIsAdmin(false);
-    setError(
-      err.message || 'Password admin salah! Silakan coba lagi.'
-    );
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success !== true) {
+        throw new Error(
+          data.message ||
+          data.error ||
+          'Password admin salah! Silakan coba lagi.'
+        );
+      }
+
+      setIsAdmin(true);
+      setAdminPassword('');
+      setLoginOpen(false);
+      setMessage('Login admin berhasil!');
+      setError('');
+
+    } catch (err) {
+      setIsAdmin(false);
+      setError(
+        err.message || 'Password admin salah! Silakan coba lagi.'
+      );
+    }
   }
-}
 
   // LOGOUT ADMIN
   async function handleAdminLogout() {
@@ -444,7 +443,11 @@ async function handleAdminLogin(event) {
             <button
               type="button"
               className="header-cta"
-              onClick={() => setLoginOpen(!loginOpen)}
+              onClick={() => {
+                setLoginOpen(!loginOpen);
+                setError('');
+                setMessage('');
+              }}
               disabled={authLoading}
             >
               {authLoading ? 'Memeriksa...' : 'Login Admin ↗'}
@@ -476,13 +479,34 @@ async function handleAdminLogin(event) {
               autoComplete="current-password"
               placeholder="Password admin"
               value={adminPassword}
-              onChange={(e) => setAdminPassword(e.target.value)}
+              onChange={(e) => {
+                setAdminPassword(e.target.value);
+                setError('');
+              }}
               style={{
                 width: '100%',
                 padding: '12px',
                 margin: '15px 0'
               }}
             />
+
+            {/* NOTIFIKASI PASSWORD SALAH */}
+            {error && (
+              <p
+                role="alert"
+                style={{
+                  color: '#d93025',
+                  background: '#fdecea',
+                  border: '1px solid #f5c2c0',
+                  padding: '10px 12px',
+                  borderRadius: '6px',
+                  fontSize: '14px',
+                  margin: '0 0 12px'
+                }}
+              >
+                {error}
+              </p>
+            )}
 
             <button
               type="submit"
